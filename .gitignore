@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+.venv-1/
+venv/
+ENV/
+env/
+.env
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# YOLO specific - Exclude large model files
+# Keep only the custom trained model
+models/yolov8*.pt
+models/construction_ppe_helmet.pt
+# Keep: models/helmet_v2_trained.pt (our main trained model)
+
+# Training outputs - Keep results but exclude large weights
+runs/detect/*/weights/epoch*.pt
+runs/detect/*/weights/last.pt
+# Keep: runs/detect/*/weights/best.pt (final trained weights)
+
+# Output videos (too large for git)
+outputs/
+*.avi
+*.mp4
+# Keep small sample/test videos under 25MB
+!use-cases/*.mp4
+
+# Logs
+*.log
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyTorch
+*.pth
+
+# Temporary files
+*.tmp
+*.temp
+
+# Large files that should be downloaded separately
+# Users can download these separately or use our trained model

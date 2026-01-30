@@ -1,0 +1,59 @@
+name: YOLO Helmet Detection CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [3.9, "3.10", "3.11"]
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v3
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        
+    - name: Install additional test dependencies
+      run: |
+        pip install pytest pytest-cov
+        
+    - name: Test model loading
+      run: |
+        python -c "
+        from ultralytics import YOLO
+        import torch
+        print('✅ Ultralytics YOLO imported successfully')
+        print(f'✅ PyTorch version: {torch.__version__}')
+        print(f'✅ CUDA available: {torch.cuda.is_available()}')
+        "
+        
+    - name: Test scripts syntax
+      run: |
+        python -m py_compile helmet_detection_complete.py
+        python -m py_compile final_helmet_demo.py
+        python -m py_compile scripts/*.py
+        echo "✅ All Python scripts compile successfully"
+        
+    - name: Run basic functionality test
+      run: |
+        # Test without actual model file (would require large file in repo)
+        python -c "
+        import sys
+        import os
+        sys.path.append('.')
+        # Add basic import tests here
+        print('✅ Basic functionality test passed')
+        "

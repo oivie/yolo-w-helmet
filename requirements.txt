@@ -1,0 +1,21 @@
+# YOLO Safety Helmet Detection Requirements
+# Core ML framework
+ultralytics>=8.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Computer Vision
+opencv-python>=4.8.0
+numpy>=1.21.0
+
+# Performance and utilities
+psutil>=5.8.0
+lap>=0.5.12
+
+# Optional: For training and development
+# matplotlib>=3.5.0
+# seaborn>=0.11.0
+# tqdm>=4.64.0
+
+# For Apple Silicon users (automatically detected)
+# torch with MPS support is included in torch>=2.0.0
